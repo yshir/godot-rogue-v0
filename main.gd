@@ -9,7 +9,13 @@ const DIRECTIONS := {
 
 @onready var player: Actor = $Player
 
+var is_game_over := false
+
 func _unhandled_input(event: InputEvent) -> void:
+	if is_game_over:
+		if event.is_action_pressed("restart"):
+			get_tree().reload_current_scene()
+		return
 	for action: String in DIRECTIONS:
 		if event.is_action_pressed(action, true):
 			player_turn(DIRECTIONS[action])
@@ -18,8 +24,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		end_turn()
 
 func player_turn(direction: Vector2i) -> void:
-	if try_move(player, direction):
+	var enemy := actor_at(player.cell + direction)
+	if enemy:
+		attack(player, enemy)
 		end_turn()
+		return
+	elif try_move(player, direction):
+		end_turn()
+		return
 
 func try_move(actor: Actor, direction: Vector2i) -> bool:
 	var target := actor.cell + direction
@@ -41,7 +53,16 @@ func end_turn() -> void:
 
 func enemies_turn() -> void:
 	for enemy: Actor in $Enemies.get_children():
-		try_move(enemy, chase_direction(enemy.cell, player.cell))
+		if is_game_over:
+			return
+		if is_adjacent(enemy.cell, player.cell):
+			attack(enemy, player)
+		else:
+			try_move(enemy, chase_direction(enemy.cell, player.cell))
+
+func is_adjacent(a: Vector2i, b: Vector2i) -> bool:
+	var diff := a - b
+	return absi(diff.x) + absi(diff.y) == 1
 
 # This is naive algorithm.
 # TODO: path-finding
@@ -50,3 +71,26 @@ func chase_direction(from: Vector2i, to: Vector2i) -> Vector2i:
 	if absi(diff.x) >= absi(diff.y):
 		return Vector2i(signi(diff.x), 0)
 	return Vector2i(0, signi(diff.y))
+
+func attack(attacker: Actor, defender: Actor) -> void:
+	defender.hp = maxi(defender.hp - attacker.attack, 0)
+	log_message("%s attacks %s. (%d damage)" % [attacker.display_name, defender.display_name, attacker.attack])
+	if defender.hp > 0:
+		return
+	log_message("%s is defeated." % defender.display_name)
+	if defender == player:
+		game_over()
+	else:
+		remove_enemy(defender)
+		
+func game_over() -> void:
+	is_game_over = true
+	player.hide()
+	log_message("Press R to restart.")
+	
+func remove_enemy(enemy: Actor) -> void:
+	$Enemies.remove_child(enemy)
+	enemy.queue_free()
+	
+func log_message(text: String) -> void:
+	print(text)
