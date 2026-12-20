@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://r3rxlf0qt2ba"]
 
 [ext_resource type="Texture2D" uid="uid://bqkbb8r807kpr" path="res://art/tiles.png" id="1_hr3hk"]
+[ext_resource type="Script" uid="uid://carl7q2l3vmgl" path="res://actor.gd" id="1_oka2p"]
 
 [node name="Actor" type="Node2D" unique_id=636311567]
+script = ExtResource("1_oka2p")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=138061333]
 texture = ExtResource("1_hr3hk")

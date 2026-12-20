@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://fjxo478m4myw"]
+
+[ext_resource type="PackedScene" uid="uid://r3rxlf0qt2ba" path="res://actor.tscn" id="1_2d52u"]
+
+[node name="Actor" unique_id=636311567 instance=ExtResource("1_2d52u")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=138061333]
+region_rect = Rect2(16, 16, 16, 16)

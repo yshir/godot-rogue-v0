@@ -10,6 +10,3 @@ var cell := Vector2i.ZERO:
 
 func _ready() -> void:
 	cell = Vector2i(position / TILE_SIZE)
-
-func _process(_delta: float) -> void:
-	pass

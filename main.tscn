@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://ck04af0wac30l" path="res://main.gd" id="1_1bvp3"]
 [ext_resource type="TileSet" uid="uid://cx0urocw02r1i" path="res://tileset.tres" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://r3rxlf0qt2ba" path="res://actor.tscn" id="2_0xm2m"]
-[ext_resource type="Script" uid="uid://carl7q2l3vmgl" path="res://actor.gd" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://dnwsmod5uise2" path="res://dungeon.gd" id="3_lquwl"]
+[ext_resource type="PackedScene" uid="uid://fjxo478m4myw" path="res://slime.tscn" id="6_7mycd"]
 
 [node name="Main" type="Node" unique_id=397381172]
 script = ExtResource("1_1bvp3")
@@ -16,4 +16,11 @@ script = ExtResource("3_lquwl")
 
 [node name="Player" parent="." unique_id=636311567 instance=ExtResource("2_0xm2m")]
 position = Vector2(32, 32)
-script = ExtResource("3_h2yge")
+
+[node name="Enemies" type="Node2D" parent="." unique_id=2074429201]
+
+[node name="Slime1" parent="Enemies" unique_id=401084817 instance=ExtResource("6_7mycd")]
+position = Vector2(144, 48)
+
+[node name="Slime2" parent="Enemies" unique_id=1881769071 instance=ExtResource("6_7mycd")]
+position = Vector2(80, 80)
