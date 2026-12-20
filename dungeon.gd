@@ -11,6 +11,7 @@ const WALL := Vector2i(1, 0)
 const STAIRS := Vector2i(2, 0)
 
 var rooms: Array[Rect2i] = []
+var astar := AStarGrid2D.new()
 
 func is_walkable(cell: Vector2i) -> bool:
 	var data := get_cell_tile_data(cell)
@@ -46,6 +47,17 @@ func generate() -> void:
 		return
 	
 	set_cell(rooms[-1].get_center(), SOURCE_ID, STAIRS)
+	update_astar()
+	
+func update_astar() -> void:
+	astar.region = Rect2i(Vector2i.ZERO, MAP_SIZE)
+	astar.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
+	astar.update()
+	for cell in get_used_cells():
+		astar.set_point_solid(cell, not is_walkable(cell))
+
+func find_path(from: Vector2i, to: Vector2i) -> Array[Vector2i]:
+	return astar.get_id_path(from, to)
 
 func overlaps_any(room: Rect2i) -> bool:
 	for other in rooms:

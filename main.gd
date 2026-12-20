@@ -95,25 +95,22 @@ func refresh() -> void:
 	$HUD.update_status(player.hp, player.max_hp, depth)
 
 func enemies_turn() -> void:
+	var view: Array[Vector2i] = $Dungeon.get_visible_cells(player.cell)
 	for enemy: Actor in $Enemies.get_children():
 		if is_game_over:
 			return
 		if is_adjacent(enemy.cell, player.cell):
 			attack(enemy, player)
+		elif view.has(enemy.cell):
+			var path: Array[Vector2i] = $Dungeon.find_path(enemy.cell, player.cell)
+			if path.size() >= 2:
+				try_move(enemy, path[1] - enemy.cell)
 		else:
-			try_move(enemy, chase_direction(enemy.cell, player.cell))
+			try_move(enemy, DIRECTIONS.values().pick_random())
 
 func is_adjacent(a: Vector2i, b: Vector2i) -> bool:
 	var diff := a - b
 	return absi(diff.x) + absi(diff.y) == 1
-
-# This is naive algorithm.
-# TODO: path-finding
-func chase_direction(from: Vector2i, to: Vector2i) -> Vector2i:
-	var diff := to - from
-	if absi(diff.x) >= absi(diff.y):
-		return Vector2i(signi(diff.x), 0)
-	return Vector2i(0, signi(diff.y))
 
 func attack(attacker: Actor, defender: Actor) -> void:
 	defender.hp = maxi(defender.hp - attacker.attack, 0)
