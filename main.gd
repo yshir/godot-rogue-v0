@@ -6,13 +6,16 @@ const DIRECTIONS := {
 	"move_up": Vector2i.UP,
 	"move_down": Vector2i.DOWN,
 }
+const MAX_ENEMIES_PER_ROOM := 2
 
+@export var slime_scene: PackedScene
 @onready var player: Actor = $Player
 
 var is_game_over := false
+var depth := 0
 
 func _ready() -> void:
-	refresh()
+	new_floor()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if is_game_over:
@@ -26,15 +29,43 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("wait", true):
 		end_turn()
 
+func new_floor() -> void:
+	depth += 1
+	for enemy: Actor in $Enemies.get_children():
+		remove_enemy(enemy)
+	$Dungeon.generate()
+	var rooms: Array[Rect2i] = $Dungeon.rooms
+	player.cell = rooms[0].get_center()
+	for room in rooms.slice(1):
+		spawn_enemies(room)
+	log_message("Welcome to B%dF" % depth)
+	refresh()
+	
+func spawn_enemies(room: Rect2i) -> void:
+	for _i in randi_range(0, MAX_ENEMIES_PER_ROOM):
+		var cell := random_cell_in(room)
+		if actor_at(cell):
+			continue
+		var enemy: Actor = slime_scene.instantiate()
+		enemy.cell = cell
+		$Enemies.add_child(enemy)
+
+func random_cell_in(room: Rect2i) -> Vector2i:
+	return Vector2i(
+		randi_range(room.position.x, room.end.x - 1),
+		randi_range(room.position.y, room.end.y - 1),
+	)
+
 func player_turn(direction: Vector2i) -> void:
 	var enemy := actor_at(player.cell + direction)
 	if enemy:
 		attack(player, enemy)
 		end_turn()
-		return
 	elif try_move(player, direction):
-		end_turn()
-		return
+		if $Dungeon.is_stairs(player.cell):
+			new_floor()
+		else:
+			end_turn()
 
 func try_move(actor: Actor, direction: Vector2i) -> bool:
 	var target := actor.cell + direction
@@ -56,7 +87,7 @@ func end_turn() -> void:
 	refresh()
 	
 func refresh() -> void:
-	$HUD.update_status(player.hp, player.max_hp)
+	$HUD.update_status(player.hp, player.max_hp, depth)
 
 func enemies_turn() -> void:
 	for enemy: Actor in $Enemies.get_children():

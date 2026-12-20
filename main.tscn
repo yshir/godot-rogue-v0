@@ -9,6 +9,7 @@
 
 [node name="Main" type="Node" unique_id=397381172]
 script = ExtResource("1_1bvp3")
+slime_scene = ExtResource("6_7mycd")
 
 [node name="HUD" parent="." unique_id=766088471 instance=ExtResource("2_7mycd")]
 
@@ -21,9 +22,3 @@ script = ExtResource("3_lquwl")
 position = Vector2(32, 32)
 
 [node name="Enemies" type="Node2D" parent="." unique_id=2074429201]
-
-[node name="Slime1" parent="Enemies" unique_id=401084817 instance=ExtResource("6_7mycd")]
-position = Vector2(144, 48)
-
-[node name="Slime2" parent="Enemies" unique_id=1881769071 instance=ExtResource("6_7mycd")]
-position = Vector2(80, 80)
