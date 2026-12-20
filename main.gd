@@ -11,6 +11,9 @@ const DIRECTIONS := {
 
 var is_game_over := false
 
+func _ready() -> void:
+	refresh()
+
 func _unhandled_input(event: InputEvent) -> void:
 	if is_game_over:
 		if event.is_action_pressed("restart"):
@@ -50,6 +53,10 @@ func actor_at(cell: Vector2i) -> Actor:
 
 func end_turn() -> void:
 	enemies_turn()
+	refresh()
+	
+func refresh() -> void:
+	$HUD.update_status(player.hp, player.max_hp)
 
 func enemies_turn() -> void:
 	for enemy: Actor in $Enemies.get_children():
@@ -93,4 +100,4 @@ func remove_enemy(enemy: Actor) -> void:
 	enemy.queue_free()
 	
 func log_message(text: String) -> void:
-	print(text)
+	$HUD.add_message(text)
