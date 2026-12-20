@@ -74,3 +74,15 @@ func carve_line(from: Vector2i, to: Vector2i) -> void:
 
 func is_stairs(cell: Vector2i) -> bool:
 	return get_cell_atlas_coords(cell) == STAIRS
+
+func get_visible_cells(from: Vector2i) -> Array[Vector2i]:
+	var area := Rect2i(from - Vector2i.ONE, Vector2i(3, 3))
+	for room in rooms:
+		if room.has_point(from):
+			area = room.grow(1)
+			break
+	var cells: Array[Vector2i] = []
+	for y in range(area.position.y, area.end.y):
+		for x in range(area.position.x, area.end.x):
+			cells.append(Vector2i(x, y))
+	return cells

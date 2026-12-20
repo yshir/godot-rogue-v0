@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://b7xaluwxu1qx1" path="res://hud.tscn" id="2_7mycd"]
 [ext_resource type="Script" uid="uid://dnwsmod5uise2" path="res://dungeon.gd" id="3_lquwl"]
 [ext_resource type="PackedScene" uid="uid://fjxo478m4myw" path="res://slime.tscn" id="6_7mycd"]
+[ext_resource type="Script" uid="uid://bf33f7melclx6" path="res://fog.gd" id="7_272bh"]
 
 [node name="Main" type="Node" unique_id=397381172]
 script = ExtResource("1_1bvp3")
@@ -22,3 +23,7 @@ script = ExtResource("3_lquwl")
 position = Vector2(32, 32)
 
 [node name="Enemies" type="Node2D" parent="." unique_id=2074429201]
+
+[node name="Fog" type="TileMapLayer" parent="." unique_id=490631305]
+tile_set = ExtResource("1_ig7tw")
+script = ExtResource("7_272bh")

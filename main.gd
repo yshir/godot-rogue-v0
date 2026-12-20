@@ -38,6 +38,7 @@ func new_floor() -> void:
 	player.cell = rooms[0].get_center()
 	for room in rooms.slice(1):
 		spawn_enemies(room)
+	$Fog.cover($Dungeon.get_used_rect())
 	log_message("Welcome to B%dF" % depth)
 	refresh()
 	
@@ -87,6 +88,10 @@ func end_turn() -> void:
 	refresh()
 	
 func refresh() -> void:
+	var view: Array[Vector2i] = $Dungeon.get_visible_cells(player.cell)
+	$Fog.reveal(view)
+	for enemy: Actor in $Enemies.get_children():
+		enemy.visible = view.has(enemy.cell)
 	$HUD.update_status(player.hp, player.max_hp, depth)
 
 func enemies_turn() -> void:
