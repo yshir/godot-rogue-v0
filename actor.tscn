@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://r3rxlf0qt2ba"]
+
+[ext_resource type="Texture2D" uid="uid://bqkbb8r807kpr" path="res://art/tiles.png" id="1_hr3hk"]
+
+[node name="Actor" type="Node2D" unique_id=636311567]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=138061333]
+texture = ExtResource("1_hr3hk")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 16, 16, 16)

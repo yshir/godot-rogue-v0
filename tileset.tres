@@ -1,0 +1,22 @@
+[gd_resource type="TileSet" format=3 uid="uid://cx0urocw02r1i"]
+
+[ext_resource type="Texture2D" uid="uid://bqkbb8r807kpr" path="res://art/tiles.png" id="1_2urvg"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ig7tw"]
+texture = ExtResource("1_2urvg")
+0:0/0 = 0
+0:0/0/custom_data_0 = true
+1:0/0 = 0
+2:0/0 = 0
+2:0/0/custom_data_0 = true
+3:0/0 = 0
+4:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+0:2/0 = 0
+
+[resource]
+custom_data_layer_0/name = "walkable"
+custom_data_layer_0/type = 1
+sources/0 = SubResource("TileSetAtlasSource_ig7tw")
