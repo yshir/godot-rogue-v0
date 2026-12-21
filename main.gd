@@ -14,6 +14,8 @@ const POTION_CHANCE := 0.3
 const POTION_HEAL := 8
 
 @export var slime_scene: PackedScene
+@export var skeleton_scene: PackedScene
+
 @onready var player: Actor = $Player
 
 var is_game_over := false
@@ -55,9 +57,15 @@ func spawn_enemies(room: Rect2i) -> void:
 		var cell := random_cell_in(room)
 		if actor_at(cell):
 			continue
-		var enemy: Actor = slime_scene.instantiate()
+		var scene := slime_scene
+		if randf() < skeleton_chance():
+			scene = skeleton_scene
+		var enemy: Actor = scene.instantiate()
 		enemy.cell = cell
 		$Enemies.add_child(enemy)
+
+func skeleton_chance() -> float:
+	return clampf((depth - 2) * 0.15, 0.0, 0.6)
 
 func random_cell_in(room: Rect2i) -> Vector2i:
 	return Vector2i(

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cjwbu2vhk8si8"]
+
+[ext_resource type="PackedScene" uid="uid://r3rxlf0qt2ba" path="res://actor.tscn" id="1_crlql"]
+
+[node name="Skeleton" unique_id=636311567 instance=ExtResource("1_crlql")]
+display_name = "Skeleton"
+max_hp = 12
+
+[node name="Sprite2D" parent="." index="0" unique_id=138061333]
+region_rect = Rect2(32, 16, 16, 16)

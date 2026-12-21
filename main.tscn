@@ -4,6 +4,7 @@
 [ext_resource type="TileSet" uid="uid://cx0urocw02r1i" path="res://tileset.tres" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://r3rxlf0qt2ba" path="res://actor.tscn" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://b7xaluwxu1qx1" path="res://hud.tscn" id="2_7mycd"]
+[ext_resource type="PackedScene" uid="uid://cjwbu2vhk8si8" path="res://skeleton.tscn" id="3_5vw27"]
 [ext_resource type="Script" uid="uid://dnwsmod5uise2" path="res://dungeon.gd" id="3_lquwl"]
 [ext_resource type="PackedScene" uid="uid://fjxo478m4myw" path="res://slime.tscn" id="6_7mycd"]
 [ext_resource type="Script" uid="uid://bf33f7melclx6" path="res://fog.gd" id="7_272bh"]
@@ -11,6 +12,7 @@
 [node name="Main" type="Node" unique_id=397381172]
 script = ExtResource("1_1bvp3")
 slime_scene = ExtResource("6_7mycd")
+skeleton_scene = ExtResource("3_5vw27")
 
 [node name="HUD" parent="." unique_id=766088471 instance=ExtResource("2_7mycd")]
 
