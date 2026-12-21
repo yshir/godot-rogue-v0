@@ -89,7 +89,7 @@ func try_move(actor: Actor, direction: Vector2i) -> bool:
 	var target := actor.cell + direction
 	if not $Dungeon.is_walkable(target) or actor_at(target) != null:
 		return false
-	actor.cell = target
+	actor.step_to(target)
 	return true
 
 func actor_at(cell: Vector2i) -> Actor:
@@ -130,6 +130,7 @@ func is_adjacent(a: Vector2i, b: Vector2i) -> bool:
 	return absi(diff.x) + absi(diff.y) == 1
 
 func attack(attacker: Actor, defender: Actor) -> void:
+	attacker.bump(defender.cell - attacker.cell)
 	defender.hp = maxi(defender.hp - attacker.attack, 0)
 	log_message("%s attacks %s. (%d damage)" % [attacker.display_name, defender.display_name, attacker.attack])
 	if defender.hp > 0:
