@@ -6,7 +6,12 @@ const DIRECTIONS := {
 	"move_up": Vector2i.UP,
 	"move_down": Vector2i.DOWN,
 }
+
 const MAX_ENEMIES_PER_ROOM := 2
+
+const POTION := Vector2i(0, 2)
+const POTION_CHANCE := 0.3
+const POTION_HEAL := 8
 
 @export var slime_scene: PackedScene
 @onready var player: Actor = $Player
@@ -33,11 +38,14 @@ func new_floor() -> void:
 	depth += 1
 	for enemy: Actor in $Enemies.get_children():
 		remove_enemy(enemy)
+	$Items.clear()
 	$Dungeon.generate()
 	var rooms: Array[Rect2i] = $Dungeon.rooms
 	player.cell = rooms[0].get_center()
 	for room in rooms.slice(1):
 		spawn_enemies(room)
+		if randf() < POTION_CHANCE:
+			$Items.set_cell(random_cell_in(room), 0, POTION)
 	$Fog.cover($Dungeon.get_used_rect())
 	log_message("Welcome to B%dF" % depth)
 	refresh()
@@ -66,6 +74,7 @@ func player_turn(direction: Vector2i) -> void:
 		if $Dungeon.is_stairs(player.cell):
 			new_floor()
 		else:
+			pick_up_item(player.cell)
 			end_turn()
 
 func try_move(actor: Actor, direction: Vector2i) -> bool:
@@ -122,6 +131,13 @@ func attack(attacker: Actor, defender: Actor) -> void:
 		game_over()
 	else:
 		remove_enemy(defender)
+
+func pick_up_item(cell: Vector2i) -> void:
+	if $Items.get_cell_atlas_coords(cell) != POTION:
+		return
+	$Items.erase_cell(cell)
+	player.hp = mini(player.hp + POTION_HEAL, player.max_hp)
+	log_message("%s drinks a potion. (+%d HP)" % [player.display_name, POTION_HEAL])
 		
 func game_over() -> void:
 	is_game_over = true

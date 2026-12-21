@@ -19,6 +19,9 @@ tile_map_data = PackedByteArray("AAAAAAAAAAABAAAAAAABAAAAAAABAAAAAAACAAAAAAABAAA
 tile_set = ExtResource("1_ig7tw")
 script = ExtResource("3_lquwl")
 
+[node name="Items" type="TileMapLayer" parent="." unique_id=676906297]
+tile_set = ExtResource("1_ig7tw")
+
 [node name="Player" parent="." unique_id=636311567 instance=ExtResource("2_0xm2m")]
 position = Vector2(32, 32)
 
