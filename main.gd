@@ -150,7 +150,7 @@ func pick_up_item(cell: Vector2i) -> void:
 func game_over() -> void:
 	is_game_over = true
 	player.hide()
-	log_message("Press R to restart.")
+	log_message("You reached B%dF. Press R to restart." % depth)
 	
 func remove_enemy(enemy: Actor) -> void:
 	$Enemies.remove_child(enemy)
